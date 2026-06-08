@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en-SG">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no"
+    />
+    <title>Pencil Capture</title>
+    <meta
+      name="description"
+      content="Apple Pencil handwriting capture that sends ink to the Logseq journal."
+    />
+
+    <meta name="theme-color" content="#0d0f12" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Pencil" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="icon" type="image/png" href="/icon-192.png" />
+  </head>
+  <body>
+    <div id="auth" hidden>
+      <form id="auth-form" class="auth-box">
+        <h1>Locked</h1>
+        <input
+          id="auth-input"
+          type="password"
+          autocomplete="current-password"
+          placeholder="Passphrase"
+          aria-label="Passphrase"
+        />
+        <button type="submit">Unlock</button>
+        <p id="auth-error" class="auth-error" role="alert"></p>
+      </form>
+    </div>
+
+    <main id="app">
+      <section id="stage">
+        <header id="bar">
+          <h1>Pencil Capture</h1>
+          <span id="sync" class="sync" title="Logseq sync status" aria-live="polite"></span>
+          <span id="status" class="status" aria-live="polite"></span>
+          <button id="debug-toggle" type="button" aria-expanded="false">Debug</button>
+        </header>
+
+        <div id="canvas-wrap">
+          <canvas id="pad"></canvas>
+          <div id="eraser-ring" hidden aria-hidden="true"></div>
+        </div>
+
+        <div id="controls">
+          <div class="toolgroup" role="group" aria-label="Tool">
+            <button id="tool-draw" type="button" class="tool active" aria-pressed="true">Draw</button>
+            <button id="tool-erase" type="button" class="tool" aria-pressed="false">Erase</button>
+          </div>
+          <button id="undo" type="button">Undo</button>
+          <button id="clear" type="button">Clear</button>
+          <button id="save" type="button" title="Repaint the canvas cleanly from the stored strokes">Save</button>
+          <button id="send" type="button" class="primary">Send to Logseq</button>
+        </div>
+      </section>
+
+      <aside id="drawer" hidden>
+        <section id="panel" class="card">
+          <h2>Diagnostics</h2>
+          <dl class="telemetry">
+            <dt>Pointer type</dt><dd data-field="pointerType">–</dd>
+            <dt>Strokes</dt><dd data-field="strokeCount">0</dd>
+            <dt>Points</dt><dd data-field="pointCount">0</dd>
+            <dt>Pressure — last</dt><dd data-field="pressureLast">0.000</dd>
+            <dt>Pressure — min</dt><dd data-field="pressureMin">–</dd>
+            <dt>Pressure — max</dt><dd data-field="pressureMax">0.000</dd>
+            <dt>Coalesced / move — avg</dt><dd data-field="coalescedAvg">–</dd>
+            <dt>Coalesced / move — last</dt><dd data-field="coalescedLast">–</dd>
+            <dt>Tilt X</dt><dd data-field="tiltX">0°</dd>
+            <dt>Tilt Y</dt><dd data-field="tiltY">0°</dd>
+            <dt>Sample rate</dt><dd data-field="sampleRate">–</dd>
+          </dl>
+        </section>
+
+        <section class="card">
+          <h2>Settings</h2>
+          <label class="toggle">
+            <input id="penOnly" type="checkbox" />
+            <span>Pen only</span>
+          </label>
+          <label class="toggle">
+            <input id="pressureWidth" type="checkbox" />
+            <span>Pressure width</span>
+          </label>
+        </section>
+
+        <section class="card">
+          <h2>Last export</h2>
+          <p class="export-meta">Size: <span id="exportSize">–</span></p>
+          <div class="export-actions">
+            <button id="copy" type="button">Copy</button>
+          </div>
+          <textarea
+            id="exportText"
+            readonly
+            spellcheck="false"
+            placeholder="The ![](data:…) block of the last export appears here."
+          ></textarea>
+          <div class="preview">
+            <span class="preview-label">Preview</span>
+            <img id="exportImg" alt="Rendered ink preview" />
+          </div>
+        </section>
+      </aside>
+    </main>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

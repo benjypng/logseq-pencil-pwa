@@ -1,0 +1,23 @@
+{
+  "name": "logseq-pencil-pwa",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host",
+    "sidecar": "bun run sidecar/server.ts",
+    "start": "bun run sidecar & SIDECAR_PID=$!; trap 'kill $SIDECAR_PID 2>/dev/null' EXIT INT TERM; bun run dev",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --host",
+    "icons": "bun scripts/gen-icons.mjs",
+    "lint": "biome check .",
+    "lint:fix": "biome check --write .",
+    "format": "biome format --write ."
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.3.11",
+    "typescript": "^5.5.4",
+    "vite": "^5.4.0",
+    "vite-plugin-pwa": "^1.0.0"
+  }
+}
