@@ -12,30 +12,15 @@
       content="Apple Pencil handwriting capture that sends ink to the Logseq journal."
     />
 
-    <meta name="theme-color" content="#0d0f12" />
+    <meta name="theme-color" content="#f7edb5" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="mobile-web-app-capable" content="yes" />
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
     <meta name="apple-mobile-web-app-title" content="Pencil" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="icon" type="image/png" href="/icon-192.png" />
   </head>
   <body>
-    <div id="auth" hidden>
-      <form id="auth-form" class="auth-box">
-        <h1>Locked</h1>
-        <input
-          id="auth-input"
-          type="password"
-          autocomplete="current-password"
-          placeholder="Passphrase"
-          aria-label="Passphrase"
-        />
-        <button type="submit">Unlock</button>
-        <p id="auth-error" class="auth-error" role="alert"></p>
-      </form>
-    </div>
-
     <main id="app">
       <section id="stage">
         <header id="bar">

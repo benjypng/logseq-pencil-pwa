@@ -2,7 +2,7 @@ import type { InkPoint, Stroke } from './types'
 
 export class InkRenderer {
   baseWidth = 2.4
-  ink = '#e6e6e6'
+  ink = '#1a1a2e'
   pressureWidth = false
 
   private ctx: CanvasRenderingContext2D

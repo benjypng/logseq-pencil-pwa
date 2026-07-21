@@ -29,8 +29,8 @@ export default defineConfig(({ mode }) => {
           short_name: 'Pencil',
           description:
             'Apple Pencil handwriting capture that sends ink to the Logseq journal.',
-          theme_color: '#0d0f12',
-          background_color: '#0d0f12',
+          theme_color: '#f7edb5',
+          background_color: '#f7edb5',
           display: 'standalone',
           orientation: 'any',
           start_url: '/',

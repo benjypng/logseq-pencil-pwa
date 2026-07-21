@@ -8,6 +8,8 @@
     "sidecar": "bun run sidecar/server.ts",
     "start": "bun run sidecar & SIDECAR_PID=$!; trap 'kill $SIDECAR_PID 2>/dev/null' EXIT INT TERM; bun run dev",
     "build": "tsc --noEmit && vite build",
+    "serve": "bun run sidecar/serve.ts",
+    "test": "bun test",
     "preview": "vite preview --host",
     "icons": "bun scripts/gen-icons.mjs",
     "lint": "biome check .",

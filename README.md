@@ -23,7 +23,6 @@ iPad PWA ──fetch /logseq-cli/journal/append──> Vite proxy ──> Sideca
   CORS) and configures the PWA. The service worker treats `/logseq-cli` as
   network-only, so graph writes are never cached.
 - `src/api.ts` — thin `fetch` client. `src/journal.ts` — today's journal title.
-  `src/auth.ts` — the passphrase gate.
 
 ## Setup
 
@@ -38,13 +37,6 @@ cp .env.example .env.development   # then edit
 LOGSEQ_GRAPH=vaulty     # the DB-version graph to write to (required)
 SIDECAR_PORT=12316
 ALLOWED_HOSTS=          # comma-separated hostnames for LAN/VPN-by-name access
-VITE_AUTH_HASH=…        # SHA-256 of your passphrase; empty disables the gate
-```
-
-The repo ships with the gate **on**, default passphrase `pencil`. Change it:
-
-```sh
-printf '%s' 'your-passphrase' | shasum -a 256   # paste into VITE_AUTH_HASH
 ```
 
 ## Running
@@ -54,13 +46,30 @@ bun run start    # runs the sidecar and Vite together; Ctrl-C stops both
 ```
 
 Vite prints a `Network:` URL such as `http://10.10.0.200:5173/`. Open it in
-Safari on the iPad (same Wi-Fi), unlock with the passphrase, and draw. The
+Safari on the iPad (same Wi-Fi) and draw. The
 sidecar runs on the Mac; the iPad reaches it only through the Vite proxy, so the
 Mac must be the one serving the app.
 
 Other scripts: `bun run sidecar` (sidecar alone), `bun run dev` (Vite alone),
 `bun run build` then `bun run preview` (production bundle on the LAN),
-`bun run icons` (regenerate placeholder icons).
+`bun run icons` (regenerate placeholder icons), `bun run test` (sidecar tests).
+
+### Running in Production
+
+Build the app, then serve the static build and the sidecar API from a single
+Bun server on port 5174:
+
+```sh
+bun run build
+bun run serve
+```
+
+`bun run serve` starts `sidecar/serve.ts`, which serves `dist/` (with an
+`index.html` fallback for client-side routes) and handles `/logseq-cli/*` API
+requests in the same process — no Vite involved. It reads `LOGSEQ_GRAPH` like
+the dev sidecar, and the port can be overridden with `PORT`. The PWA
+service worker only activates with the production build, so installed PWAs
+auto-update from this server.
 
 ## Using it
 
@@ -96,10 +105,6 @@ pending, red error / sidecar unreachable.
 
 ## Caveats
 
-- **The auth gate is soft.** It is client-side friction only — the bundle and the
-  sidecar are still reachable on the LAN. It uses a pure-JS SHA-256 (not
-  `crypto.subtle`) so it works over a plain-HTTP LAN address, where `crypto.subtle`
-  is unavailable.
 - **Installing to the Home Screen needs HTTPS.** A plain-HTTP LAN address is not a
   secure context, so full PWA install / offline behaviour requires serving over
   HTTPS (a local TLS reverse proxy in front of Vite, or a tunnel). Capture and the

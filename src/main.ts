@@ -1,7 +1,6 @@
 import './style.css'
 
 import { appendToJournal, getSyncStatus } from './api'
-import { installAuthGate } from './auth'
 import { attachCapture } from './capture'
 import { Diagnostics } from './diagnostics'
 import { inkToLogseqImageMin } from './ink'
@@ -14,8 +13,6 @@ const $ = <T extends HTMLElement>(id: string): T => {
   if (!el) throw new Error(`missing element #${id}`)
   return el as T
 }
-
-installAuthGate()
 
 const canvas = $<HTMLCanvasElement>('pad')
 const wrap = $<HTMLElement>('canvas-wrap')
@@ -341,7 +338,7 @@ window.setInterval(pollSync, 30_000)
 
 document.addEventListener('selectstart', (e) => {
   const target = e.target as Element | null
-  if (target && target.closest && target.closest('#exportText, #auth')) return
+  if (target && target.closest && target.closest('#exportText')) return
   e.preventDefault()
 })
 
